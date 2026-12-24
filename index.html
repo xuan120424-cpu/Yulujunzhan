@@ -649,56 +649,7 @@ display: inline-block;
   </script>
 </body>
 </html>
-/* =================================
-   YULU JUNZHAN - FAN SITE DESIGN
-   精致粉丝站视觉升级
-================================= */
 
-/* 1. 背景：增加柔和层次 */
-body {
-  background:
-    radial-gradient(
-      ellipse at 10% 8%,
-      rgba(245, 215, 150, 0.18),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 90% 35%,
-      rgba(232, 185, 35, 0.08),
-      transparent 32%
-    ),
-    var(--cream);
-  letter-spacing: 0.2px;
-}
-
-/* 2. 导航栏：更轻盈 */
-nav {
-  background: rgba(255, 252, 244, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(201, 162, 39, 0.16);
-}
-
-.logo {
-  letter-spacing: 3px;
-}
-
-/* 3. 首页：增加杂志封面感 */
-.hero {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before,
-.hero::after {
-  content: "✦";
-  position: absolute;
-  color: rgba(201, 162, 39, 0.22);
-  pointer-events: none;
-}
-
-.hero::before {
-  top: 22%;
   left: 9%;
   font-size: 30px;
 }
