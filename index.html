@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宇露君沾 · 陈丽君 & 陈昊宇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #e8b923;
+      --gold-light: #f5d76e;
+      --gold-dark: #c9a227;
+      --amber: #f0c14b;
+      --cream: #fff9e6;
+      --warm-white: #fffcf5;
+      --soft-yellow: #fff3cc;
+      --text: #3d2e0a;
+      --text-light: #6b5a2e;
+      --card-bg: rgba(255, 252, 245, 0.92);
+      --shadow: 0 8px 32px rgba(201, 162, 39, 0.15);
+      --radius: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      background: linear-gradient(160deg, #fff9e6 0%, #fff3cc 40%, #fef6d8 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(232, 185, 35, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(245, 215, 110, 0.1) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 249, 230, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 185, 35, 0.25);
+      z-index: 100;
+      padding: 14px 0;
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #3d2e0a;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(232, 185, 35, 0.35);
+    }
+    .hero h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(201, 162, 39, 0.2);
+    }
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+    .hero .cp-name {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-top: 16px;
+    }
+    .hero-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 28px auto;
+    }
+    section { padding: 60px 0; }
+    .section-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      position: relative;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .intro-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(232, 185, 35, 0.2);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .intro-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(201, 162, 39, 0.22);
+    }
+    .intro-card 
